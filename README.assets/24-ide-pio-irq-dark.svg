@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="980" height="300" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">中断驱动 IDE 逐扇区 PIO 读写流程</text>
+<text x="944" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">ide0 · 0x1F0 · IRQ14</text>
+<rect x="36" y="94" width="152" height="76" rx="8" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="112.0" y="128.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">加通道锁</text>
+<text x="112.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#c9d1d9" opacity="0.9">lock_acquire
+secs_op = 1</text>
+<rect x="224" y="94" width="166" height="76" rx="8" fill="#12263f" stroke="#388bfd" stroke-width="1.3"/>
+<text x="307.0" y="128.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#79c0ff">写端口发命令</text>
+<text x="307.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#79c0ff" opacity="0.9">0x1F2–0x1F6 LBA
+0x1F7 读/写命令</text>
+<rect x="426" y="94" width="162" height="76" rx="8" fill="#271b3d" stroke="#8957e5" stroke-width="1.3"/>
+<text x="507.0" y="128.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#d2a8ff">阻塞等待中断</text>
+<text x="507.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#d2a8ff" opacity="0.9">sema_down
+让出 CPU 给其他线程</text>
+<rect x="624" y="94" width="156" height="76" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="702.0" y="128.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">IRQ14 唤醒</text>
+<text x="702.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">intr_hd_handler
+读 0x1F7 · sema_up</text>
+<rect x="816" y="94" width="128" height="76" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="880.0" y="128.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#e3b341">传输 1 扇区</text>
+<text x="880.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#e3b341" opacity="0.9">0x1F0 insw/outsw
+512 B (256 字)</text>
+<line x1="188" y1="132" x2="224" y2="132" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="390" y1="132" x2="426" y2="132" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="588" y1="132" x2="624" y2="132" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="606.0" y="125.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">完成</text>
+<line x1="780" y1="132" x2="816" y2="132" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<path d="M880,170 L880,214 L307,214 L307,172" fill="none" stroke="#8b949e" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="594" y="206" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#8b949e">循环下一扇区，直到全部扇区传输完成 → lock_release</text>
+<rect x="36" y="236" width="908" height="44" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+<text x="56" y="263" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#e6edf3">修复说明：QEMU 10.2.1 下批量多扇区连续 rep outsw 超过 256 扇区易失步，改为逐扇区 PIO 握手后 6 分区格式化一次通过。</text>
+</svg>

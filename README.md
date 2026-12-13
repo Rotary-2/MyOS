@@ -726,6 +726,16 @@ switch_to的ret进入的start_process函数准备进程的中断栈中的内容�
 - 12.3 用户态 write 和 printf（12/2）：接通 sys_write 和 printf，补了 snprintf、vsnprintf 和格式化边界处理，顺手修了启动栈偏移、引导读盘等待 DRQ 以及位图扫描越界的问题。配套测试在 tests/stdio 和 tests/bitmap。
 - 12.4 堆内存管理（12/3）：用 arena 和 mem_block_desc 实现 16B 到 1024B 共 7 档小块分配，大于 1024B 的直接走连续页分配，整页都空闲时自动回收归还页表和位图。内核堆和用户堆按 pgdir 分开管理，补了用户态虚拟地址分配和分配失败回滚，并注册了 SYS_MALLOC、SYS_FREE 系统调用。已经在 QEMU 里用两个内核线程和两个用户进程跑通。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/21-syscall-flow-dark.svg">
+  <img alt="int 0x80 系统调用完整执行链路" src="README.assets/21-syscall-flow-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/22-arena-heap-dark.svg">
+  <img alt="堆内存管理 arena 与 7 档空闲块描述符" src="README.assets/22-arena-heap-light.svg">
+</picture>
+
 ## 第十三章  编写硬盘驱动程序
 
 对应目录 13/，目前完成了下面两节：
@@ -734,8 +744,23 @@ switch_to的ret进入的start_process函数准备进程的中断栈中的内容�
 - 13.2 IDE 初始化、idle/yield 和休眠（13/2）：加上内核 printk、IDE 通道和硬盘结构体初始化，开放 8259A 的 IRQ2 和 IRQ14，实现了 idle 线程、thread_yield 和 mtime_sleep。另外修了 PIT 8253 高字节写入先截断的 bug，把 mem_init 挪到 thread_init 前面，已经在 QEMU 双盘环境下跑通。
 - 13.2 硬盘读写和分区扫描（src/）：此后统一在 src 目录迭代并打 tag。实现中断驱动的 ide_read、ide_write、intr_hd_handler、identify_disk 和递归 MBR/EBR 分区扫描，修了 busy_wait 运算符优先级错误和分区扫描早退泄漏，并在开中断后完成硬盘识别、sdb1/sdb5–sdb9 分区扫描和扇区写读回验证。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/23-disk-mbr-ebr-dark.svg">
+  <img alt="80 MB 从盘 MBR 与 EBR 分区布局" src="README.assets/23-disk-mbr-ebr-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/24-ide-pio-irq-dark.svg">
+  <img alt="中断驱动 IDE 逐扇区 PIO 读写流程" src="README.assets/24-ide-pio-irq-light.svg">
+</picture>
+
 ## 第十四章  文件系统
 
 统一在 src/ 目录下持续开发：
 
 - 14.2 创建和挂载文件系统：在 src/fs 下加上超级块、inode、目录项和文件系统格式化挂载逻辑（魔数 0x19590318，每分区最多 4096 个文件），默认挂载 sdb1。联调时发现多扇区连续 PIO 写在 QEMU 10.2.1 上会出现状态机失步，已改为逐扇区发起命令并等待中断确认。已完成双次启动持久化验证：首次启动格式化全部 6 个分区，重启后全部直接识别并挂载成功。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/25-fs-disk-layout-dark.svg">
+  <img alt="MyOS 分区文件系统磁盘布局" src="README.assets/25-fs-disk-layout-light.svg">
+</picture>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#57606a"/></marker></defs>
+<rect width="1000" height="310" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#1f2328">MyOS 分区文件系统磁盘布局（以 sdb1 实测为例）</text>
+<text x="964" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#57606a">FS_MAGIC = 0x19590318</text>
+<rect x="36" y="94" width="78" height="108" rx="0" fill="#eaeef2" stroke="#afb8c1" stroke-width="1.3"/>
+<text x="75.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#424a53">OBR</text>
+<text x="75.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#424a53" opacity="0.9">1 扇区</text>
+<text x="36" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 63</text>
+<rect x="114" y="94" width="124" height="108" rx="0" fill="#ffebe9" stroke="#ff8182" stroke-width="1.3"/>
+<text x="176.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#a40e26">超级块 SB</text>
+<text x="176.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#a40e26" opacity="0.9">1 扇区 · 512 B</text>
+<text x="114" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 64</text>
+<rect x="238" y="94" width="138" height="108" rx="0" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.3"/>
+<text x="307.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7d4e00">块位图</text>
+<text x="307.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7d4e00" opacity="0.9">8 扇区</text>
+<text x="238" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 65</text>
+<rect x="376" y="94" width="126" height="108" rx="0" fill="#fbefff" stroke="#c297ff" stroke-width="1.3"/>
+<text x="439.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#5a32a3">inode 位图</text>
+<text x="439.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#5a32a3" opacity="0.9">1 扇区 · 4096b</text>
+<text x="376" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 73</text>
+<rect x="502" y="94" width="210" height="108" rx="0" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="607.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#0550ae">inode 数组</text>
+<text x="607.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#0550ae" opacity="0.9">608 扇区 · 4096 项</text>
+<text x="502" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 74</text>
+<rect x="712" y="94" width="252" height="108" rx="0" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+<text x="838.0" y="144.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#116329">数据区（根目录起）</text>
+<text x="838.0" y="163.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#116329" opacity="0.9">31,574 扇区 · 默认挂载</text>
+<text x="712" y="84" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">LBA 682</text>
+<text x="964" y="84" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#57606a">32,255</text>
+<rect x="36" y="226" width="928" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="54" y="250" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" fill="#1f2328">根目录占用 inode #0 与数据区首块（LBA 682），初始写入 "." 与 ".." 两个目录项</text>
+<text x="54" y="271" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" fill="#57606a">全部 6 分区实测 data_start_lba: sdb1=682  sdb5=32935  sdb6=51080  sdb7=73257  sdb8=99466  sdb9=129707</text>
+</svg>

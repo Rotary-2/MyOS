@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="340" viewBox="0 0 980 340">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="980" height="340" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">堆内存管理：arena 与 7 档空闲块描述符</text>
+<text x="944" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">sys_malloc / sys_free</text>
+<rect x="42" y="82" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="102.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[0] · block_size = 16 B</text>
+<rect x="42" y="112" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="132.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[1] · block_size = 32 B</text>
+<rect x="42" y="142" width="230" height="30" rx="0" fill="#12263f" stroke="#388bfd" stroke-width="1.3"/>
+<text x="157.0" y="162.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#79c0ff">desc[2] · block_size = 64 B</text>
+<rect x="42" y="172" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="192.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[3] · block_size = 128 B</text>
+<rect x="42" y="202" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="222.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[4] · block_size = 256 B</text>
+<rect x="42" y="232" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="252.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[5] · block_size = 512 B</text>
+<rect x="42" y="262" width="230" height="30" rx="0" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="157.0" y="282.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#c9d1d9">desc[6] · block_size = 1024 B</text>
+<text x="157.0" y="312" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e6edf3">mem_block_desc[7]（≤ 1024 B）</text>
+<rect x="356" y="82" width="310" height="46" rx="0" fill="#271b3d" stroke="#8957e5" stroke-width="1.3"/>
+<text x="511.0" y="101.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#d2a8ff">struct arena 元数据（12 B）</text>
+<text x="511.0" y="120.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#d2a8ff" opacity="0.9">desc* · cnt · large=false</text>
+<rect x="356" y="128" width="310" height="41" rx="0" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="511.0" y="153.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#e3b341">mem_block #0（已分配）</text>
+<rect x="356" y="169" width="310" height="41" rx="0" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="511.0" y="194.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">mem_block #1（空闲链表）</text>
+<rect x="356" y="210" width="310" height="41" rx="0" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="511.0" y="235.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">mem_block #2（空闲链表）</text>
+<rect x="356" y="251" width="310" height="41" rx="0" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="511.0" y="276.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">mem_block #3（空闲链表）</text>
+<text x="511.0" y="312" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e6edf3">单个 4 KB arena 页（按 pgdir 归属）</text>
+<line x1="272" y1="157.0" x2="354" y2="190" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="313.0" y="166.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">free_list</text>
+<rect x="720" y="82" width="218" height="110" rx="8" fill="#36181a" stroke="#da3633" stroke-width="1.3"/>
+<text x="829.0" y="133.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#ffa198">&gt; 1024 B 大块分配</text>
+<text x="829.0" y="152.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#ffa198" opacity="0.9">large = true
+cnt = 连续页数
+直接分配整页</text>
+<rect x="720" y="214" width="218" height="78" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="829.0" y="249.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#7ee787">整页回收策略</text>
+<text x="829.0" y="268.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">free 后 cnt 回到满值
+自动归还页表与位图</text>
+<line x1="666" y1="228" x2="720" y2="253" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="693" y="180" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">sys_free</text>
+</svg>
