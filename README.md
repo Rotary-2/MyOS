@@ -679,3 +679,9 @@ switch_to的ret进入的start_process函数准备进程的中断栈中的内容�
   - 实现 `arena` + `mem_block_desc`（16B–1024B 共 7 档规格）小块管理与 `>1024B` 连续页大块分配，`sys_malloc` / `sys_free` 按 `pgdir` 区分内核堆与用户进程独立堆，整页空闲时自动回收归还页表与位图。
   - 补全 `vaddr_get` 的 `PF_USER` 虚拟地址分配及用户栈边界检查，补齐 `malloc_page` / `get_a_page` / `page_table_add` 失败回滚，注册 `SYS_MALLOC` 与 `SYS_FREE` 系统调用。
   - 已在 QEMU 32 MiB 环境下通过双内核线程与双用户进程实机验证（详见 [12/3/README.md](12/3/README.md)）。
+
+## 第十三章  编写硬盘驱动程序
+
+本章对应仓库目录 `13/`，当前已完成：
+
+- **13.1 硬盘及分区表（`13/1`）**：新增纯 Python 工具 `scripts/mkdisk.py`，可复现生成并校验 `162×16×63`（80 MB）从盘镜像 `hd80M.img` 的 MBR 与链式 EBR 分区表（`sdb1`、`sdb4` 及 `sdb5`–`sdb9`）；`Makefile` 接入双盘构建与 QEMU 挂载，`main.c` 读取 `0x475` 验证双盘识别 `hd_cnt:2`（详见 [13/1/README.md](13/1/README.md)）。
