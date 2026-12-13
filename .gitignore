@@ -1,0 +1,8 @@
+# 每一节只保存源码，磁盘和工具在本地生成
+.tools/
+**/build/
+*.img
+*.log
+__pycache__/
+tests/stdio/test_stdio
+tests/stdio/*.o
