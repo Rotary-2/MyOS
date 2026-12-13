@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="350" viewBox="0 0 820 350">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#57606a"/></marker></defs>
+<rect width="820" height="350" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#1f2328">向下扩展栈段边界保护</text>
+<text x="784" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#57606a">Expand-Down Segment</text>
+<rect x="300" y="76" width="210" height="52" rx="0" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="405.0" y="107.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#0550ae">已用栈空间</text>
+<rect x="300" y="128" width="210" height="82" rx="0" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+<text x="405.0" y="174.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#116329">剩余可用空间</text>
+<rect x="300" y="210" width="210" height="84" rx="0" fill="#ffebe9" stroke="#ff8182" stroke-width="1.3"/>
+<text x="405.0" y="248.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#a40e26">不可用区域</text>
+<text x="405.0" y="267.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#a40e26" opacity="0.9">低于段界限+1</text>
+<text x="286" y="82" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#57606a">高地址</text>
+<text x="286" y="294" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#57606a">低地址</text>
+<line x1="590" y1="76" x2="512" y2="76" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="598" y="80" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#1f2328">栈底</text>
+<line x1="590" y1="128" x2="512" y2="128" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="598" y="132" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#1f2328">栈顶 ESP</text>
+<line x1="590" y1="294" x2="512" y2="294" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="598" y="298" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#1f2328">栈段基址（SS）</text>
+<line x1="198" y1="210" x2="298" y2="210" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="190" y="214" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" fill="#1f2328">边界 = 段界限 + 1</text>
+<line x1="646" y1="146" x2="646" y2="276" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="658" y="206" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#57606a">ESP 始终</text>
+<text x="658" y="224" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#57606a">高于边界</text>
+<text x="410" y="326" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" fill="#57606a">校验条件：实际段界限 + 1 ≤ ESP - 操作数大小 ≤ 0xFFFFFFFF</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="390" viewBox="0 0 980 390">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="980" height="390" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">调用门与特权级切换流程（Ring 3 → Ring 0）</text>
+<text x="944" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">Call Gate</text>
+<rect x="36" y="70" width="230" height="284" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="151" y="96" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="600" fill="#e6edf3">CPU 段寄存器</text>
+<text x="54" y="126" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="600" fill="#e6edf3">CS（CPL=3）</text>
+<rect x="54" y="152" width="110" height="40" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="59" y="145" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">15</text>
+<text x="159" y="145" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">3</text>
+<text x="109.0" y="177.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">索引</text>
+<rect x="164" y="152" width="40" height="40" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="184.0" y="145" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">2</text>
+<text x="184.0" y="177.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#e3b341">TI</text>
+<rect x="204" y="152" width="44" height="40" fill="#36181a" stroke="#da3633" stroke-width="1.2"/>
+<text x="209" y="145" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">1</text>
+<text x="243" y="145" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0</text>
+<text x="226.0" y="177.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#ffa198">11</text>
+<rect x="54" y="224" width="194" height="108" rx="8" fill="#271b3d" stroke="#8957e5" stroke-width="1.3"/>
+<text x="151.0" y="274.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#d2a8ff">特权检查规则</text>
+<text x="151.0" y="293.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#d2a8ff" opacity="0.9">CPL ≤ DPL 且 RPL ≤ DPL</text>
+<rect x="300" y="70" width="644" height="118" rx="10" fill="#12263f" fill-opacity="0.35" stroke="#388bfd" stroke-width="1.2"/>
+<text x="926" y="94" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">用户空间（Ring 3）</text>
+<rect x="326" y="98" width="250" height="68" rx="8" fill="#12263f" stroke="#388bfd" stroke-width="1.3"/>
+<text x="451.0" y="128.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" font-weight="600" fill="#79c0ff">mov ax, 0x23 / mov ds, ax</text>
+<text x="451.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#79c0ff" opacity="0.9">RPL=3 访问用户数据</text>
+<rect x="616" y="98" width="230" height="68" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="731.0" y="128.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11.5" font-weight="600" fill="#e3b341">call 0x007B:0</text>
+<text x="731.0" y="147.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#e3b341" opacity="0.9">① 请求调用门（RPL=3）</text>
+<rect x="300" y="210" width="644" height="144" rx="10" fill="#12261e" fill-opacity="0.35" stroke="#2ea043" stroke-width="1.2"/>
+<text x="926" y="234" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7ee787">内核空间（Ring 0）</text>
+<rect x="326" y="234" width="240" height="48" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="446.0" y="254.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#e3b341">调用门描述符（DPL=3）</text>
+<text x="446.0" y="273.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#e3b341" opacity="0.9">含目标选择子 + 偏移</text>
+<rect x="326" y="292" width="240" height="48" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="446.0" y="312.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">内核代码段描述符（DPL=0）</text>
+<text x="446.0" y="331.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">② 指向内核例程段基址</text>
+<rect x="626" y="240" width="220" height="96" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="736.0" y="284.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="600" fill="#7ee787">内核例程执行</text>
+<text x="736.0" y="303.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">mov ds, 0x10 (RPL=0)
+… 执行完毕后 retf</text>
+<line x1="248" y1="172" x2="326" y2="132" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="690" y1="166" x2="566" y2="258" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="648" y="198" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">① DPL=3 允许</text>
+<line x1="446" y1="282" x2="446" y2="292" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="566" y1="264" x2="626" y2="274" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="596" y="256" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">③ 跳转</text>
+<line x1="846" y1="288" x2="846" y2="132" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="890" y="206" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">④ retf 返回</text>
+<text x="490" y="376" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#8b949e">注：已修正原图 T1 笔误为 TI；调用门实现低特权级代码受控进入高特权级内核例程。</text>
+</svg>

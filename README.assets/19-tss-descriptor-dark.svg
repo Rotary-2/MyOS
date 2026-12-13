@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="960" height="290" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">TSS 描述符格式（8 字节 / 64 位）</text>
+<text x="924" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">System Segment Descriptor</text>
+<text x="40" y="70" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="600" fill="#e6edf3">高 32 位（偏移 +4 字节）</text>
+<rect x="40" y="96" width="134" height="48" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="45" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">31</text>
+<text x="169" y="89" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">24</text>
+<text x="107.0" y="125.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">段基址 31:24</text>
+<rect x="174" y="96" width="42" height="48" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="195.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">23</text>
+<text x="195.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#e3b341">G</text>
+<rect x="216" y="96" width="48" height="48" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+<text x="240.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">22</text>
+<text x="240.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#c9d1d9">D=0</text>
+<rect x="264" y="96" width="46" height="48" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+<text x="287.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">21</text>
+<text x="287.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#c9d1d9">L=0</text>
+<rect x="310" y="96" width="52" height="48" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+<text x="336.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">20</text>
+<text x="336.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#c9d1d9">AVL</text>
+<rect x="362" y="96" width="102" height="48" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+<text x="367" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">19</text>
+<text x="459" y="89" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">16</text>
+<text x="413.0" y="125.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7ee787">界限 19:16</text>
+<rect x="464" y="96" width="40" height="48" fill="#36181a" stroke="#da3633" stroke-width="1.2"/>
+<text x="484.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">15</text>
+<text x="484.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#ffa198">P</text>
+<rect x="504" y="96" width="66" height="48" fill="#271b3d" stroke="#8957e5" stroke-width="1.2"/>
+<text x="509" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">14</text>
+<text x="565" y="89" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">13</text>
+<text x="537.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#d2a8ff">DPL</text>
+<rect x="570" y="96" width="44" height="48" fill="#36181a" stroke="#da3633" stroke-width="1.2"/>
+<text x="592.0" y="89" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">12</text>
+<text x="592.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#ffa198">S=0</text>
+<rect x="614" y="96" width="94" height="48" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="619" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">11</text>
+<text x="703" y="89" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">8</text>
+<text x="661.0" y="125.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12.5" font-weight="600" fill="#e3b341">1 0 B 1</text>
+<rect x="708" y="96" width="134" height="48" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="713" y="89" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">7</text>
+<text x="837" y="89" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0</text>
+<text x="775.0" y="125.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">段基址 23:16</text>
+<text x="40" y="174" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="14" font-weight="600" fill="#e6edf3">低 32 位（偏移 +0 字节）</text>
+<rect x="40" y="200" width="401" height="48" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="45" y="193" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">31</text>
+<text x="436" y="193" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">16</text>
+<text x="240.5" y="229.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">段基址 15:0</text>
+<rect x="441" y="200" width="401" height="48" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+<text x="446" y="193" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">15</text>
+<text x="837" y="193" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0</text>
+<text x="641.5" y="229.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7ee787">段界限 15:0</text>
+<text x="40" y="272" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#8b949e">S=0 表示系统段描述符；TYPE=10B1（B 为 Busy 位，0=空闲，1=繁忙）；D/L 固定为 0。</text>
+</svg>

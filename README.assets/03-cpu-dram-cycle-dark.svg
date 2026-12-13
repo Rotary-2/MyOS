@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="920" height="410" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">CPU 与内存（DRAM）指令执行流程</text>
+<text x="884" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">Fetch · Decode · Execute</text>
+<rect x="64" y="80" width="210" height="292" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="169" y="106" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="600" fill="#e6edf3">内存（DRAM）</text>
+<rect x="86" y="122" width="166" height="108" rx="8" fill="#12263f" stroke="#388bfd" stroke-width="1.3"/>
+<text x="169.0" y="172.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#79c0ff">代码段</text>
+<text x="169.0" y="191.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#79c0ff" opacity="0.9">指令 1 … 指令 n</text>
+<rect x="86" y="246" width="166" height="108" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="169.0" y="296.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#7ee787">数据段</text>
+<text x="169.0" y="315.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">数据 1 … 数据 n</text>
+<rect x="410" y="68" width="460" height="314" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="640" y="92" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13.5" font-weight="600" fill="#e6edf3">CPU</text>
+<rect x="466" y="106" width="260" height="42" rx="8" fill="#271b3d" stroke="#8957e5" stroke-width="1.3"/>
+<text x="596.0" y="132.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#d2a8ff">指令指针寄存器 IP</text>
+<rect x="440" y="168" width="398" height="118" rx="8" fill="#0d1117" stroke="#30363d" stroke-dasharray="4 3" stroke-width="1"/>
+<text x="824" y="186" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">控制单元</text>
+<rect x="460" y="178" width="220" height="32" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="570.0" y="199.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">操作控制器 OC</text>
+<rect x="460" y="214" width="220" height="32" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="570.0" y="235.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">指令寄存器 IR</text>
+<rect x="460" y="250" width="220" height="32" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="570.0" y="271.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">指令译码器 ID</text>
+<rect x="460" y="300" width="220" height="32" rx="8" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="570.0" y="321.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">存储单元 SRAM</text>
+<rect x="460" y="340" width="220" height="32" rx="8" fill="#36181a" stroke="#da3633" stroke-width="1.3"/>
+<text x="570.0" y="361.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#ffa198">运算单元 ALU</text>
+<line x1="460" y1="194" x2="252" y2="160" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="352" y="164" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">取指令</text>
+<line x1="252" y1="198" x2="460" y2="230" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="352" y="206" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">得到指令</text>
+<line x1="460" y1="266" x2="252" y2="286" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="352" y="268" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">取操作数</text>
+<line x1="252" y1="316" x2="460" y2="316" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="352" y="308" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">得到操作数</text>
+<line x1="596" y1="148" x2="596" y2="168" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="652" y="161" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#8b949e">待运行地址</text>
+<path d="M680,194 L770,194 L770,356 L680,356" fill="none" stroke="#8b949e" stroke-width="1.4" marker-end="url(#arr)"/>
+</svg>

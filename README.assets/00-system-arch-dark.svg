@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="960" height="270" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">MyOS 32 位内核分层架构</text>
+<text x="924" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">x86 · Protected Mode · Paging</text>
+<rect x="42" y="86" width="200" height="62" rx="8" fill="#12263f" stroke="#388bfd" stroke-width="1.3"/>
+<text x="142.0" y="113.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#79c0ff">用户进程（Ring 3）</text>
+<text x="142.0" y="132.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#79c0ff" opacity="0.9">printf · malloc · free · getpid</text>
+<rect x="278" y="86" width="200" height="62" rx="8" fill="#271b3d" stroke="#8957e5" stroke-width="1.3"/>
+<text x="378.0" y="113.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#d2a8ff">系统调用门</text>
+<text x="378.0" y="132.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#d2a8ff" opacity="0.9">int 0x80 分发</text>
+<rect x="514" y="86" width="200" height="62" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="614.0" y="113.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#7ee787">文件系统（src/fs）</text>
+<text x="614.0" y="132.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">超级块 · inode · 挂载 sdb1</text>
+<rect x="750" y="86" width="168" height="62" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="834.0" y="113.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#e3b341">进程与线程调度</text>
+<text x="834.0" y="132.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#e3b341" opacity="0.9">PCB · idle · sleep</text>
+<rect x="42" y="178" width="200" height="62" rx="8" fill="#12261e" stroke="#2ea043" stroke-width="1.3"/>
+<text x="142.0" y="205.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#7ee787">内存管理</text>
+<text x="142.0" y="224.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7ee787" opacity="0.9">位图 · 二级分页 · arena 堆</text>
+<rect x="278" y="178" width="200" height="62" rx="8" fill="#36181a" stroke="#da3633" stroke-width="1.3"/>
+<text x="378.0" y="205.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#ffa198">中断与定时器</text>
+<text x="378.0" y="224.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#ffa198" opacity="0.9">IDT · 8259A · PIT 100Hz</text>
+<rect x="514" y="178" width="200" height="62" rx="8" fill="#2b2111" stroke="#bb8009" stroke-width="1.3"/>
+<text x="614.0" y="205.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#e3b341">设备驱动</text>
+<text x="614.0" y="224.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#e3b341" opacity="0.9">IDE PIO · 键盘 · 控制台</text>
+<rect x="750" y="178" width="168" height="62" rx="8" fill="#21262d" stroke="#484f58" stroke-width="1.3"/>
+<text x="834.0" y="205.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#c9d1d9">引导加载（Boot）</text>
+<text x="834.0" y="224.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#c9d1d9" opacity="0.9">MBR → Loader → 0xC0001500</text>
+<line x1="242" y1="117" x2="278" y2="117" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="478" y1="117" x2="514" y2="117" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="714" y1="117" x2="750" y2="117" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="614" y1="148" x2="614" y2="178" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="834" y1="178" x2="834" y2="148" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="378" y1="148" x2="378" y2="178" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="242" y1="209" x2="278" y2="209" stroke="#8b949e" stroke-width="1.5" marker-end="url(#arr)"/>
+</svg>

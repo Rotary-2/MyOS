@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="310" viewBox="0 0 920 310">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#57606a"/></marker></defs>
+<rect width="920" height="310" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#1f2328">段界限与 G 位粒度换算示例</text>
+<text x="884" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#57606a">Limit = 0x12345</text>
+<rect x="46" y="94" width="210" height="62" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.3"/>
+<text x="151.0" y="121.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#116329">20 位原始段界限</text>
+<text x="151.0" y="140.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#116329" opacity="0.9">高4位 | 低16位 = 0x12345</text>
+<rect x="46" y="192" width="210" height="56" rx="8" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.3"/>
+<text x="151.0" y="216.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#7d4e00">G 位（粒度标志）</text>
+<text x="151.0" y="235.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#7d4e00" opacity="0.9">高 32 位第 23 位</text>
+<polygon points="410,128 476,170 410,212 344,170" fill="#fbefff" stroke="#c297ff" stroke-width="1.4"/>
+<text x="410" y="175" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="13.5" font-weight="600" fill="#5a32a3">G == 0?</text>
+<line x1="256" y1="125" x2="410" y2="128" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="333.0" y="119.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">拼接</text>
+<line x1="256" y1="220" x2="376" y2="192" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="560" y="86" width="310" height="66" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="715.0" y="115.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#0550ae">字节粒度（1 B）</text>
+<text x="715.0" y="134.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#0550ae" opacity="0.9">实际界限 = 0x12345</text>
+<rect x="560" y="188" width="310" height="74" rx="8" fill="#ffebe9" stroke="#ff8182" stroke-width="1.3"/>
+<text x="715.0" y="221.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#a40e26">页粒度（4 KB）</text>
+<text x="715.0" y="240.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#a40e26" opacity="0.9">0x12345 × 0x1000 + 0xFFF = 0x12345FFF</text>
+<line x1="476" y1="158" x2="560" y2="119" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="518.0" y="131.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">是 (G=0)</text>
+<line x1="476" y1="182" x2="560" y2="225" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="518.0" y="196.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">否 (G=1)</text>
+<text x="46" y="286" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" fill="#57606a">注：已修正原图结果 0x12345FFFF 多出一个 F 的笔误，正确值为 0x12345FFF。</text>
+</svg>

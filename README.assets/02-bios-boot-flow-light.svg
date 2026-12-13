@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="290" viewBox="0 0 980 290">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#57606a"/></marker></defs>
+<rect width="980" height="290" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#1f2328">BIOS 上电启动与跳转 MBR 流程</text>
+<text x="944" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#57606a">Real Mode Boot</text>
+<rect x="46" y="96" width="175" height="76" rx="8" fill="#eaeef2" stroke="#afb8c1" stroke-width="1.3"/>
+<text x="133.5" y="130.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#424a53">CPU 复位</text>
+<text x="133.5" y="149.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#424a53" opacity="0.9">CS=0xF000 IP=0xFFF0</text>
+<rect x="286" y="96" width="180" height="76" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.3"/>
+<text x="376.0" y="130.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#0550ae">BIOS 复位入口</text>
+<text x="376.0" y="149.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#0550ae" opacity="0.9">0xFFFF0 (末 16 B)</text>
+<rect x="530" y="96" width="180" height="76" rx="8" fill="#fbefff" stroke="#c297ff" stroke-width="1.3"/>
+<text x="620.0" y="130.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#5a32a3">BIOS 主程序</text>
+<text x="620.0" y="149.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#5a32a3" opacity="0.9">0xF000:0xE05B</text>
+<rect x="774" y="96" width="160" height="76" rx="8" fill="#ffebe9" stroke="#ff8182" stroke-width="1.3"/>
+<text x="854.0" y="130.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="13" font-weight="600" fill="#a40e26">MBR 主引导记录</text>
+<text x="854.0" y="149.0" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="11" fill="#a40e26" opacity="0.9">0x0000:0x7C00</text>
+<line x1="221" y1="134" x2="286" y2="134" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="253.5" y="127.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">①</text>
+<line x1="466" y1="134" x2="530" y2="134" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="498.0" y="127.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">②</text>
+<line x1="710" y1="134" x2="774" y2="134" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="742.0" y="127.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11" fill="#57606a">③</text>
+<rect x="46" y="202" width="888" height="62" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+<text x="66" y="227" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#1f2328">① 上电后 CS:IP 初始化为 F000:FFF0（物理地址 0xFFFF0）</text>
+<text x="66" y="248" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#1f2328">② jmp far f000:e05b   执行自检与初始化   ③ 读盘载入 MBR 后 jmp 0:0x7C00</text>
+</svg>

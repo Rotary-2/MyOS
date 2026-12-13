@@ -73,21 +73,10 @@
 
 ## 🏗 系统架构图
 
-模块划分：
-
-```
-Bootloader
-   ↓
-Memory Management
-   ↓
-Interrupt System
-   ↓
-Scheduler
-   ↓
-Filesystem
-   ↓
-User Process
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/00-system-arch-dark.svg">
+  <img alt="MyOS 32 位内核分层架构" src="README.assets/00-system-arch-light.svg">
+</picture>
 
 ------
 
@@ -96,7 +85,7 @@ User Process
 - 汇编：NASM
 - C 编译器：GCC i386
 - 调试工具：
-  - **Bochs**
+  - **QEMU**
   - GDB
 
 ------
@@ -133,11 +122,17 @@ make run
 
 内存映射表
 
-![image-20260219212026459](README.assets/image-20260219212026459.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/01-realmode-mem-dark.svg">
+  <img alt="实模式 1 MB 内存布局" src="README.assets/01-realmode-mem-light.svg">
+</picture>
 
 #### 2.BIOS是如何苏醒的
 
-![image-20260219212124265](README.assets/image-20260219212124265.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/02-bios-boot-flow-dark.svg">
+  <img alt="BIOS 上电启动与跳转 MBR 流程" src="README.assets/02-bios-boot-flow-light.svg">
+</picture>
 
 **唤醒流程**：
 
@@ -169,7 +164,10 @@ BIOS约定加载MBR到此地址
 \- 运算单元：算术逻辑运算执行
 \- 存储单元：数据暂存和高速缓存
 
-<img src="README.assets/image-20260219212840026.png" alt="image-20260219212840026" style="zoom: 67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/03-cpu-dram-cycle-dark.svg">
+  <img alt="CPU 与内存指令执行流程" src="README.assets/03-cpu-dram-cycle-light.svg">
+</picture>
 
 #### 2.分段机制产生原因：
 
@@ -177,7 +175,10 @@ BIOS约定加载MBR到此地址
 \- 通过"段基址×16 + 偏移"实现1MB寻址
 \- 解决8086之前地址硬编码问题
 
-<img src="README.assets/image-20260219213007302.png" alt="image-20260219213007302" style="zoom: 67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/04-addr-wraparound-dark.svg">
+  <img alt="实模式 1 MB 地址回卷" src="README.assets/04-addr-wraparound-light.svg">
+</picture>
 
 #### 3.栈的特点
 
@@ -185,7 +186,10 @@ BIOS约定加载MBR到此地址
 \- 后进先出(LIFO)数据结构，向下增长（高地址向低地址）。
 \- 由SS:SP指定栈顶位置，即第一个可用的数据。
 
-<img src="README.assets/image-20260219213213953.png" alt="image-20260219213213953" style="zoom:67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/05-realmode-stack-dark.svg">
+  <img alt="实模式栈结构与增长方向" src="README.assets/05-realmode-stack-light.svg">
+</picture>
 
 #### 4.实模式特点
 
@@ -216,7 +220,10 @@ BIOS约定加载MBR到此地址
 
 #### 7.MBR需要将磁盘上的程序复制到内存，将控制权交给loader，接下来改造MBR实现硬盘读取，让loader接力MBR
 
-![image-20260219213732788](README.assets/image-20260219213732788.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/06-mbr-load-loader-dark.svg">
+  <img alt="MBR 接力加载 Loader 启动链路" src="README.assets/06-mbr-load-loader-light.svg">
+</picture>
 
 ## 第四章  保护模式入门
 
@@ -231,7 +238,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 \- TI位：0表示GDT，1表示LDT。LDT在以后再介绍。
 \- RPL：请求特权级。
 
-<img src="README.assets/image-20260219214029443.png" alt="image-20260219214029443" style="zoom: 67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/07-selector-gdt-lookup-dark.svg">
+  <img alt="段选择子通过 GDTR 与 GDT 索引内存段" src="README.assets/07-selector-gdt-lookup-light.svg">
+</picture>
 
 #### 2.段描述符
 
@@ -240,7 +250,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 \- 段界限：20位，粒度由G位决定（1字节或4KB）。
 \- 属性字段：类型、特权级、存在位等。
 
-<img src="README.assets/image-20260219214235584.png" alt="image-20260219214235584" style="zoom: 67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/08-seg-descriptor-dark.svg">
+  <img alt="x86 段描述符结构" src="README.assets/08-seg-descriptor-light.svg">
+</picture>
 
 #### 3.实现从实模式到保护模式切换的关键步骤：
 
@@ -262,7 +275,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 \- 通过P位判断段是否位于内存，若P为1，表示在内存，更新段描述符缓冲寄存器和段寄存器，A位由CPU再置1，不是已访问。
                           若P位0，还需先将该段载入内存再处理。
 
-![image-20260219214641496](README.assets/image-20260219214641496.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/09-selector-bounds-check-dark.svg">
+  <img alt="加载段选择子时的表界限检查" src="README.assets/09-selector-bounds-check-light.svg">
+</picture>
 
 5.**代码段和数据段的保护**
 
@@ -270,7 +286,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 \- 指令或数据偏移地址 + 长度 - 1 ≤ 段界限
 \- ***\*举例\****：若实际段界限是 `0x12345FFF`，访问其最后1字节是合法的，但试图读取2字节（会用到下一个地址 `0x12346000`）就会因越界而触发异常。
 
-![image-20260219214832606](README.assets/image-20260219214832606.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/10-seg-limit-granularity-dark.svg">
+  <img alt="段界限与 G 位粒度换算示例" src="README.assets/10-seg-limit-granularity-light.svg">
+</picture>
 
 #### 6.栈段的保护
 
@@ -278,7 +297,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 
 每次对栈进行操作前都会先进行预先的判断：实际段界限 + 1 ≤ ESP - 预备操作数大小 ≤ 0xFFFFFFFF
 
-<img src="README.assets/image-20260219214949665.png" alt="image-20260219214949665" style="zoom: 67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/11-stack-seg-protection-dark.svg">
+  <img alt="向下扩展栈段边界保护" src="README.assets/11-stack-seg-protection-light.svg">
+</picture>
 
 ## 第五章  保护模式进阶
 
@@ -289,13 +311,22 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 ***\*分页\****可使的线性地址连续，但是物理地址不连续：
 分页机制将内存划分为固定大小的页，通过页表实现虚拟地址到物理地址的映射，解决内存碎片问题。
 
-<img src="README.assets/image-20260219215707225.png" alt="image-20260219215707225" style="zoom:67%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/12-paging-translation-dark.svg">
+  <img alt="x86 二级分页地址转换流程" src="README.assets/12-paging-translation-light.svg">
+</picture>
 
-![image-20260219215549639](README.assets/image-20260219215549639.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/13-linear-to-physical-dark.svg">
+  <img alt="分段到分页虚拟页映射" src="README.assets/13-linear-to-physical-light.svg">
+</picture>
 
 #### 2.二级页表
 
-![image-20260219215738112](README.assets/image-20260219215738112.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/14-page-entry-dark.svg">
+  <img alt="x86 二级分页表项结构" src="README.assets/14-page-entry-light.svg">
+</picture>
 
 | 位置 | 属性名称                   | 描述                                                         |
 | ---- | -------------------------- | ------------------------------------------------------------ |
@@ -323,7 +354,10 @@ GDT为段描述符数组，由GDTR寄存器指向。选择子用于索引GDT中�
 2. 将页目录表地址写入CR3寄存器
 3. 设置CR0的PG位
 
-![image-20260219215843850](README.assets/image-20260219215843850.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/15-paging-init-layout-dark.svg">
+  <img alt="内核初始化阶段 GDT 与页表映射布局" src="README.assets/15-paging-init-layout-light.svg">
+</picture>
 
 #### 5.快表TLB
 
@@ -351,7 +385,10 @@ TLB特点：
 		  内核入口地址：0xc0001500   
 		  内核栈指针：   0xc009f000  
 
-![image-20260219220511353](README.assets/image-20260219220511353.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/16-kernel-load-flow-dark.svg">
+  <img alt="内核加载与入口跳转流程" src="README.assets/16-kernel-load-flow-light.svg">
+</picture>
 
 8.特权级
 
@@ -368,7 +405,10 @@ TLB特点：
 
 ​              这种设计确保低特权代码无法越权访问高特权资源，提升系统稳定性。
 
-![image-20260219220553668](README.assets/image-20260219220553668.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/17-call-gate-privilege-dark.svg">
+  <img alt="调用门与特权级切换流程" src="README.assets/17-call-gate-privilege-light.svg">
+</picture>
 
 
 
@@ -589,7 +629,10 @@ lock_release 通过减少重入计数，在最后一次释放时调用 sema_up �
 同时根据 shift 和 caps_lock 的状态决定字符大小写。
 整个驱动本质是一个基于扫描码的状态机实现。
 
-<img src="README.assets/image-20260220200404307.png" alt="image-20260220200404307" style="zoom: 50%;" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/18-keyboard-scancode-fsm-dark.svg">
+  <img alt="键盘中断扫描码解析流程" src="README.assets/18-keyboard-scancode-fsm-light.svg">
+</picture>
 
 #### 6.基于环形缓冲区的阻塞式生产者–消费者 IO 队列是如何实现的？
 
@@ -610,9 +653,15 @@ lock_release 通过减少重入计数，在最后一次释放时调用 sema_up �
 
 #### 1.TSS
 
-![image-20260222200008357](README.assets/image-20260222200008357.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/19-tss-descriptor-dark.svg">
+  <img alt="TSS 描述符格式" src="README.assets/19-tss-descriptor-light.svg">
+</picture>
 
-![image-20260222193655784](README.assets/image-20260222193655784.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="README.assets/20-tss-layout-dark.svg">
+  <img alt="32 位 TSS 任务状态段内存布局" src="README.assets/20-tss-layout-light.svg">
+</picture>
 
 现代x86体系上的操作系统并没有采用intel设计CPU时想的那种任务切换方式，因为其开销过大而导致效率过低，而是采用的一种基于TSS机制（因为这是硬件提供的，绕不开）的缩减版任务切换方式，在这种情况下，TSS主要被用于存储每个处理器的内核栈地址，以支持从用户模式到内核模式的切换，以下是关于利用TSS实现任务切换的一些要点。
 1、当一个中断发生在用户态（特权级 3），处理器将从当前任务的 TSS 中获取 SS0 和 ESP0 字段的值。

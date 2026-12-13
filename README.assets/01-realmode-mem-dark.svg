@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="305" viewBox="0 0 1040 305">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#8b949e"/></marker></defs>
+<rect width="1040" height="305" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="36" y="38" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" font-weight="600" fill="#e6edf3">实模式 1 MB 内存布局（非等比例示意）</text>
+<text x="1004" y="38" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="12" fill="#8b949e">0x00000 – 0xFFFFF</text>
+<rect x="36" y="86" width="78" height="126" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="36" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x00000</text>
+<text x="75.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#79c0ff">中断</text>
+<text x="75.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#79c0ff">向量表</text>
+<text x="75.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#79c0ff" opacity="0.88">1 KB</text>
+<rect x="114" y="86" width="52" height="126" fill="#271b3d" stroke="#8957e5" stroke-width="1.2"/>
+<line x1="114" y1="66" x2="114" y2="84" stroke="#30363d" stroke-width="1"/>
+<text x="114" y="62" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x00400</text>
+<text x="140.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#d2a8ff">BIOS</text>
+<text x="140.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#d2a8ff">数据区</text>
+<text x="140.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#d2a8ff" opacity="0.88">256 B</text>
+<rect x="166" y="86" width="106" height="126" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+<text x="166" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x00500</text>
+<text x="219.0" y="153.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7ee787">可用区域</text>
+<text x="219.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#7ee787" opacity="0.88">~30 KB</text>
+<rect x="272" y="86" width="50" height="126" fill="#36181a" stroke="#da3633" stroke-width="1.2"/>
+<line x1="272" y1="66" x2="272" y2="84" stroke="#30363d" stroke-width="1"/>
+<text x="272" y="62" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x07C00</text>
+<text x="297.0" y="153.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#ffa198">MBR</text>
+<text x="297.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#ffa198" opacity="0.88">512 B</text>
+<rect x="322" y="86" width="178" height="126" fill="#12261e" stroke="#2ea043" stroke-width="1.2"/>
+<text x="322" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x07E00</text>
+<text x="411.0" y="153.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#7ee787">可用区域</text>
+<text x="411.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#7ee787" opacity="0.88">~608 KB</text>
+<rect x="500" y="86" width="48" height="126" fill="#271b3d" stroke="#8957e5" stroke-width="1.2"/>
+<line x1="500" y1="66" x2="500" y2="84" stroke="#30363d" stroke-width="1"/>
+<text x="500" y="62" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0x9FC00</text>
+<text x="524.0" y="153.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#d2a8ff">EBDA</text>
+<text x="524.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#d2a8ff" opacity="0.88">1 KB</text>
+<rect x="548" y="86" width="90" height="126" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="548" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xA0000</text>
+<text x="593.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">彩色</text>
+<text x="593.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">显存</text>
+<text x="593.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#e3b341" opacity="0.88">64 KB</text>
+<rect x="638" y="86" width="68" height="126" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="638" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xB0000</text>
+<text x="672.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">黑白</text>
+<text x="672.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">显存</text>
+<text x="672.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#e3b341" opacity="0.88">32 KB</text>
+<rect x="706" y="86" width="68" height="126" fill="#2b2111" stroke="#bb8009" stroke-width="1.2"/>
+<text x="706" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xB8000</text>
+<text x="740.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">文本</text>
+<text x="740.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#e3b341">显存</text>
+<text x="740.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#e3b341" opacity="0.88">32 KB</text>
+<rect x="774" y="86" width="68" height="126" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+<text x="774" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xC0000</text>
+<text x="808.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">显卡</text>
+<text x="808.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">ROM</text>
+<text x="808.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#c9d1d9" opacity="0.88">32 KB</text>
+<rect x="842" y="86" width="94" height="126" fill="#21262d" stroke="#484f58" stroke-width="1.2"/>
+<text x="842" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xC8000</text>
+<text x="889.0" y="143.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">硬件适配</text>
+<text x="889.0" y="160.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12" font-weight="600" fill="#c9d1d9">ROM</text>
+<text x="889.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#c9d1d9" opacity="0.88">160 KB</text>
+<rect x="936" y="86" width="68" height="126" fill="#12263f" stroke="#388bfd" stroke-width="1.2"/>
+<text x="936" y="76" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xF0000</text>
+<text x="970.0" y="153.0" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="12.5" font-weight="600" fill="#79c0ff">BIOS</text>
+<text x="970.0" y="202" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10" fill="#79c0ff" opacity="0.88">64 KB</text>
+<text x="1004" y="76" text-anchor="end" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace' font-size="10.5" fill="#8b949e">0xFFFFF</text>
+<text x="1004" y="230" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="10.5" fill="#8b949e">注：末 16 B（0xFFFF0–0xFFFFF）为 BIOS 复位入口</text>
+<path d="M38,238 L38,246 L546,246 L546,238" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+<text x="292.0" y="264" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="500" fill="#e6edf3">常规内存 · 640 KB</text>
+<path d="M550,238 L550,246 L772,246 L772,238" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+<text x="661.0" y="264" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="500" fill="#e6edf3">显存区域 · 128 KB</text>
+<path d="M776,238 L776,246 L934,246 L934,238" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+<text x="855.0" y="264" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="500" fill="#e6edf3">硬件 ROM · 192 KB</text>
+<path d="M938,238 L938,246 L1002,246 L1002,238" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+<text x="970.0" y="264" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif' font-size="11.5" font-weight="500" fill="#e6edf3">BIOS</text>
+</svg>
