@@ -671,17 +671,15 @@ switch_to的ret进入的start_process函数准备进程的中断栈中的内容�
 
 ## 第十二章  进一步完善内核
 
-本章对应仓库目录 `12/`，目前已完成并实测通过以下小节（第 13–15 章正在逐步恢复中）：
+对应目录 12/，目前完成了下面几部分：
 
-- **12.1–12.2 系统调用机制（`12/1`、`12/1_stack_syscall`）**：通过 `int 0x80` 实现软中断系统调用入口与系统调用表分发，验证寄存器传参及栈传参约定，实现 `getpid`。
-- **12.3 用户态标准输出与位图边界修复（`12/2`）**：接入 `sys_write` 与用户态 `printf` / `snprintf` / `vsnprintf`（支持 `%d`、`%u`、`%x`、`%c`、`%s`、`%%` 及缓冲区截断边界），修复引导扇区读取、用户启动栈偏移与位图扫描越界问题（配套 `tests/stdio` 与 `tests/bitmap` 宿主测试）。
-- **12.4 堆内存管理（`12/3`）**：
-  - 实现 `arena` + `mem_block_desc`（16B–1024B 共 7 档规格）小块管理与 `>1024B` 连续页大块分配，`sys_malloc` / `sys_free` 按 `pgdir` 区分内核堆与用户进程独立堆，整页空闲时自动回收归还页表与位图。
-  - 补全 `vaddr_get` 的 `PF_USER` 虚拟地址分配及用户栈边界检查，补齐 `malloc_page` / `get_a_page` / `page_table_add` 失败回滚，注册 `SYS_MALLOC` 与 `SYS_FREE` 系统调用。
-  - 已在 QEMU 32 MiB 环境下通过双内核线程与双用户进程实机验证（详见 [12/3/README.md](12/3/README.md)）。
+- 12.1–12.2 系统调用机制（12/1、12/1_stack_syscall）：用 int 0x80 搭起系统调用入口和分发函数表，实现了 getpid，验证了寄存器传参和栈传参。
+- 12.3 用户态 write 和 printf（12/2）：接通 sys_write 和 printf，补了 snprintf、vsnprintf 和格式化边界处理，顺手修了启动栈偏移、引导读盘等待 DRQ 以及位图扫描越界的问题。配套测试在 tests/stdio 和 tests/bitmap。
+- 12.4 堆内存管理（12/3）：用 arena 和 mem_block_desc 实现 16B 到 1024B 共 7 档小块分配，大于 1024B 的直接走连续页分配，整页都空闲时自动回收归还页表和位图。内核堆和用户堆按 pgdir 分开管理，补了用户态虚拟地址分配和分配失败回滚，并注册了 SYS_MALLOC、SYS_FREE 系统调用。已经在 QEMU 里用两个内核线程和两个用户进程跑通。
 
 ## 第十三章  编写硬盘驱动程序
 
-本章对应仓库目录 `13/`，当前已完成：
+对应目录 13/，目前完成了下面两节：
 
-- **13.1 硬盘及分区表（`13/1`）**：新增纯 Python 工具 `scripts/mkdisk.py`，可复现生成并校验 `162×16×63`（80 MB）从盘镜像 `hd80M.img` 的 MBR 与链式 EBR 分区表（`sdb1`、`sdb4` 及 `sdb5`–`sdb9`）；`Makefile` 接入双盘构建与 QEMU 挂载，`main.c` 读取 `0x475` 验证双盘识别 `hd_cnt:2`（详见 [13/1/README.md](13/1/README.md)）。
+- 13.1 硬盘及分区表（13/1）：写了 Python 脚本 scripts/mkdisk.py 来生成和校验 80MB 从盘镜像 hd80M.img（162×16×63），按柱面分出 sdb1、扩展分区 sdb4 和逻辑分区 sdb5–sdb9。Makefile 加上了双盘挂载，启动时读 0x475 确认识别到两块硬盘。
+- 13.2 IDE 初始化、idle/yield 和休眠（13/2）：加上内核 printk、IDE 通道和硬盘结构体初始化，开放 8259A 的 IRQ2 和 IRQ14，实现了 idle 线程、thread_yield 和 mtime_sleep。另外修了 PIT 8253 高字节写入先截断的 bug，把 mem_init 挪到 thread_init 前面，已经在 QEMU 双盘环境下跑通。

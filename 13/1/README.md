@@ -1,19 +1,15 @@
-# 13.1 硬盘与分区表：80MB 从盘镜像与 MBR/EBR 校验
+# 13.1 硬盘与分区表
 
-这一节在 `12/3` 的基础上加入第二块虚拟硬盘（从盘 `hd80M.img`）及可复现的 MBR + 链式 EBR 分区生成/校验脚本，用于后续 IDE 驱动与文件系统实验。
+这一节准备第二块虚拟硬盘 hd80M.img（80MB 从盘），方便后面写 IDE 驱动和文件系统。
 
-## 这次补了什么
+主要改动：
+- 新增 scripts/mkdisk.py（纯 Python 标准库），用来生成和校验 162×16×63 的从盘镜像，省得每次手动敲 fdisk
+- 分区按柱面 1008 扇区对齐：主分区 sdb1（0x83），扩展分区 sdb4（0x05），扩展分区里面用 EBR 链挂 5 个逻辑分区 sdb5 到 sdb9（0x66，柱面数 18/22/26/30/34）
+- 自带 --verify 校验镜像大小、0x55AA 签名、分区越界、重叠和 EBR 链终止
+- Makefile 加上了 SLAVEIMG 和 slave-disk 目标，默认文件已存在时不覆盖，QEMU 启动时挂载主从两块盘
+- main.c 打印物理地址 0x475 处 BIOS 识别到的硬盘数量
 
-- 新增 `scripts/mkdisk.py`（纯 Python 3 标准库，无须 `sudo` 或手动交互式 `fdisk`）：
-  - 按 `162 × 16 × 63`（`163,296` 扇区，`83,607,552` B）创建稀疏/零填充从盘镜像；
-  - 写入主分区 `sdb1`（`0x83`，LBA `63`，`32,193` 扇区）与扩展分区 `sdb4`（`0x05`，LBA `32,256`，`131,040` 扇区）；
-  - 在扩展分区内构建链式 EBR，划分 `sdb5`–`sdb9` 共 5 个逻辑分区（`0x66`，柱面数 `18/22/26/30/34`）；
-  - 提供 `--verify` 只读校验模式，检查容量、`0x55AA` 签名、LBA 边界、分区不重叠及 EBR 链正确终止；
-  - 写镜像时默认拒绝覆盖已有文件（需显式 `--force`）。
-- 更新 `Makefile`：增加 `SLAVEIMG` 与 `slave-disk` 目标（仅在文件不存在时创建），`all` 自动准备双盘，`run` 通过 QEMU IDE `index=0`/`index=1` 挂载主从盘。
-- 更新 `kernel/main.c`：保持 `int main(void)` 在文件首位（确保入口 `0xc0001500`），打印 BIOS 检测到的硬盘数量（`*(uint8_t*)0xc0000475`，双盘挂载下应为 `2`）。
-
-## 运行
+编译运行（统一使用 QEMU）：
 
 ```bash
 make -j4
@@ -21,21 +17,16 @@ make run
 python3 scripts/mkdisk.py --verify hd80M.img
 ```
 
-构建产物可通过 `BUILD_DIR`、`DISKIMG`、`SLAVEIMG` 覆盖到外部目录。
+测试结果：
+2026-12-13 在 Ubuntu-Lab WSL + QEMU 10.2.1 下跑通，mkdisk.py 校验通过，启动后显存打印 main_pid:0x1 hd_cnt:2，原有堆内存测试也都正常：
 
-## 已验证
-
-2026-12-13，Ubuntu-Lab WSL，NASM 3.01，QEMU 10.2.1，32 MiB 内存，IDE 主从双盘（外置产物构建）：
-
-- `mkdisk.py` 生成并校验 `hd80M.img`（`83,607,552` B，`162×16×63`）：
-  ```text
-  OK: hd80M.img (83607552 B, 162x16x63)
-    ext4(sdb4): start=32256 sectors=131040
-    sdb1: type=0x83 start=63 sectors=32193 end=32256
-    sdb5: type=0x66 start=32319 sectors=18081 end=50400
-    sdb6: type=0x66 start=50463 sectors=22113 end=72576
-    sdb7: type=0x66 start=72639 sectors=26145 end=98784
-    sdb8: type=0x66 start=98847 sectors=30177 end=129024
-    sdb9: type=0x66 start=129087 sectors=34209 end=163296
-  ```
-- 内核入口 `0xc0001500`，QEMU 双盘启动 4 秒读取 `0xb8000` 显存确认 `main_pid:0x1 hd_cnt:2`，双内核线程与双用户进程堆测试全部 `OK`。
+```text
+OK: hd80M.img (83607552 B, 162x16x63)
+  ext4(sdb4): start=32256 sectors=131040
+  sdb1: type=0x83 start=63 sectors=32193 end=32256
+  sdb5: type=0x66 start=32319 sectors=18081 end=50400
+  sdb6: type=0x66 start=50463 sectors=22113 end=72576
+  sdb7: type=0x66 start=72639 sectors=26145 end=98784
+  sdb8: type=0x66 start=98847 sectors=30177 end=129024
+  sdb9: type=0x66 start=129087 sectors=34209 end=163296
+```
