@@ -1,17 +1,16 @@
-# 13.2 IDE 初始化、idle/yield 和 mtime_sleep
+# MyOS 内核源码
 
-这一节把写 IDE 硬盘驱动前的基础设施搭好，顺手修了定时器分频的 bug。
+当前目录从 13.2 开始作为统一代码主干持续迭代，不再按章节复制新目录，每完成一小节提交并打 tag。
 
-主要改动：
-- 新增内核打印函数 printk（lib/kernel/stdio-kernel.h 和 .c），直接复用 lib/stdio.h 里的 va_list 和有界 vsnprintf
-- 新增 device/ide.h 和 ide.c，定义分区、硬盘和 IDE 通道结构体，按 0x475 的硬盘数量初始化通道端口（0x1f0 / 0x170）、中断号（0x2e / 0x2f）、锁、信号量和设备名
-- interrupt.c 开放主片 IRQ0、IRQ1、IRQ2（0xf8）和从片 IRQ14（0xbf）
-- thread.c 加上 idle 线程（就绪队列为空时执行 sti; hlt，避免忙等）和主动让出 CPU 的 thread_yield
-- timer.c 修了 PIT 8253 高字节写入先转 uint8_t 再右移导致高字节恒为 0 的 bug，并实现了毫秒级休眠 mtime_sleep
-- init.c 把 mem_init 挪到 thread_init 前面，因为创建 idle 线程需要分配 PCB 页
-- Makefile 去掉了 bochs 相关目标，统一只用 QEMU
+当前已完成：
+- 实模式 MBR 和 loader 引导，进入保护模式并开启分页（入口固定 0xc0001500，main 必须排在 kernel/main.c 首位）
+- 物理与虚拟内存位图管理、堆内存分配（arena 7 档小块 + 大块连续页 + 整页自动回收）
+- 中断与 8259A 初始化、PIT 8253 100Hz 定时中断、键盘驱动和环形队列
+- 内核线程、idle 线程、thread_yield、mtime_sleep 和用户进程上下文切换
+- int 0x80 系统调用（getpid、write、malloc、free）和用户态 printf / 内核 printk
+- 中断驱动 IDE 硬盘读写、IDENTIFY 硬盘信息读取和 MBR/EBR 分区表扫描
 
-编译运行：
+编译运行（统一使用 QEMU）：
 
 ```bash
 make -j4
@@ -19,18 +18,19 @@ make run
 ```
 
 测试结果：
-2026-12-13 在 Ubuntu-Lab WSL + QEMU 10.2.1（32MB 内存，主从双盘）下跑通，新增代码零警告，入口 0xc0001500：
+2026-12-13 在 Ubuntu-Lab WSL + QEMU 10.2.1（32MB 内存，主从双盘）下跑通，sda/sdb 信息、sdb1/sdb5–sdb9 分区扫描以及扇区写读回校验都通过：
 
 ```text
 ide_init start
-ide_init done: hd_cnt=2 channel_cnt=1
-k_thread_a: s32 OK s256 OK a32=0xC013500C a256=0xC013500C
-k_thread_a: big2048 OK null OK big=0xC013500C
-k_thread_b: s32 OK s256 OK a32=0xC013500C a256=0xC013500C
-k_thread_b: big2048 OK null OK big=0xC013500C
-u_prog_a: pid=5 s32 OK s256 OK a32=0x804800C a256=0x804800C
-u_prog_a: pid=5 big2048 OK null OK big=0x804800C
-u_prog_b: pid=6 s32 OK s256 OK a32=0x804800C a256=0x804800C
-u_prog_b: pid=6 big2048 OK null OK big=0x804800C
-main: pid=1 ide_ch=1 sleep_dt=128
+ide_init done: hd_cnt=2 ch=1
+disk sda: QEMU HARDDISK, sectors=122880 (60MB)
+disk sdb: QEMU HARDDISK, sectors=163296 (79MB)
+partitions:
+  sdb1: start=63 cnt=32193
+  sdb5: start=32319 cnt=18081
+  sdb6: start=50463 cnt=22113
+  sdb7: start=72639 cnt=26145
+  sdb8: start=98847 cnt=30177
+  sdb9: start=129087 cnt=34209
+sdb rw test: OK
 ```

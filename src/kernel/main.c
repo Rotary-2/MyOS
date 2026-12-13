@@ -36,18 +36,31 @@ int main(void) {
 
     lock_init(&k_mem_test_lock);
 
-    thread_start("k_thread_a", default_prio, k_thread_a, NULL);
-    thread_start("k_thread_b", default_prio, k_thread_b, NULL);
-    process_execute(u_prog_a, "user_prog_a");
-    process_execute(u_prog_b, "user_prog_b");
-
-    /* 先开中断并验证 mtime_sleep / thread_yield / ide_init */
+    /* 开中断后识别硬盘、扫描从盘分区表，并在 sdb1 数据区做一次写读回校验 */
     intr_enable();
-    uint32_t t0 = ticks;
-    mtime_sleep(100);
-    uint32_t dt = ticks - t0;
-    printk("main: pid=%u ide_ch=%u sleep_dt=%u\n",
-           sys_getpid(), channel_cnt, dt);
+    ide_scan_disks();
+
+    struct disk* sdb = &channels[0].devices[1];
+    uint8_t* wbuf = (uint8_t*)sys_malloc(512);
+    uint8_t* rbuf = (uint8_t*)sys_malloc(512);
+    bool io_ok = false;
+    if (wbuf != NULL && rbuf != NULL) {
+        for (uint32_t i = 0; i < 512; i++) {
+            wbuf[i] = (uint8_t)((i * 7 + 0x3a) & 0xff);
+        }
+        ide_write(sdb, 163, wbuf, 1);
+        ide_read(sdb, 163, rbuf, 1);
+        io_ok = true;
+        for (uint32_t i = 0; i < 512; i++) {
+            if (rbuf[i] != wbuf[i]) {
+                io_ok = false;
+                break;
+            }
+        }
+    }
+    sys_free(wbuf);
+    sys_free(rbuf);
+    printk("sdb rw test: %s\n", io_ok ? "OK" : "FAIL");
 
     while (1) {
         thread_yield();

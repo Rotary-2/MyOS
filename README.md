@@ -683,3 +683,4 @@ switch_to的ret进入的start_process函数准备进程的中断栈中的内容�
 
 - 13.1 硬盘及分区表（13/1）：写了 Python 脚本 scripts/mkdisk.py 来生成和校验 80MB 从盘镜像 hd80M.img（162×16×63），按柱面分出 sdb1、扩展分区 sdb4 和逻辑分区 sdb5–sdb9。Makefile 加上了双盘挂载，启动时读 0x475 确认识别到两块硬盘。
 - 13.2 IDE 初始化、idle/yield 和休眠（13/2）：加上内核 printk、IDE 通道和硬盘结构体初始化，开放 8259A 的 IRQ2 和 IRQ14，实现了 idle 线程、thread_yield 和 mtime_sleep。另外修了 PIT 8253 高字节写入先截断的 bug，把 mem_init 挪到 thread_init 前面，已经在 QEMU 双盘环境下跑通。
+- 13.2 硬盘读写和分区扫描（src/）：此后统一在 src 目录迭代并打 tag。实现中断驱动的 ide_read、ide_write、intr_hd_handler、identify_disk 和递归 MBR/EBR 分区扫描，修了 busy_wait 运算符优先级错误和分区扫描早退泄漏，并在开中断后完成硬盘识别、sdb1/sdb5–sdb9 分区扫描和扇区写读回验证。
