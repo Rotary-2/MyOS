@@ -136,8 +136,8 @@ void ide_read(struct disk* hd, uint32_t lba, void* buf, uint32_t sec_cnt) {
 
     uint32_t secs_done = 0;
     while (secs_done < sec_cnt) {
-        uint32_t secs_op = (secs_done + 256 <= sec_cnt) ? 256 : (sec_cnt - secs_done);
-        select_sector(hd, lba + secs_done, (uint8_t)(secs_op == 256 ? 0 : secs_op));
+        /* 逐扇区发起 PIO 读, 兼容 QEMU 与真实 ATA 控制器的中断和 DRQ 时序 */
+        select_sector(hd, lba + secs_done, 1);
         cmd_out(hd->my_channel, CMD_READ_SECTOR);
 
         sema_down(&hd->my_channel->disk_done);
@@ -148,9 +148,8 @@ void ide_read(struct disk* hd, uint32_t lba, void* buf, uint32_t sec_cnt) {
             PANIC(error);
         }
 
-        read_from_sector(hd, (void*)((uint32_t)buf + secs_done * 512),
-                         (uint8_t)(secs_op == 256 ? 0 : secs_op));
-        secs_done += secs_op;
+        read_from_sector(hd, (void*)((uint32_t)buf + secs_done * 512), 1);
+        secs_done++;
     }
     lock_release(&hd->my_channel->lock);
 }
@@ -165,8 +164,8 @@ void ide_write(struct disk* hd, uint32_t lba, void* buf, uint32_t sec_cnt) {
 
     uint32_t secs_done = 0;
     while (secs_done < sec_cnt) {
-        uint32_t secs_op = (secs_done + 256 <= sec_cnt) ? 256 : (sec_cnt - secs_done);
-        select_sector(hd, lba + secs_done, (uint8_t)(secs_op == 256 ? 0 : secs_op));
+        /* 逐扇区发起 PIO 写并等待中断确认, 避免连续多扇区 outsw 丢失 DRQ 握手 */
+        select_sector(hd, lba + secs_done, 1);
         cmd_out(hd->my_channel, CMD_WRITE_SECTOR);
 
         if (!busy_wait(hd)) {
@@ -175,10 +174,9 @@ void ide_write(struct disk* hd, uint32_t lba, void* buf, uint32_t sec_cnt) {
             PANIC(error);
         }
 
-        write2sector(hd, (void*)((uint32_t)buf + secs_done * 512),
-                     (uint8_t)(secs_op == 256 ? 0 : secs_op));
+        write2sector(hd, (void*)((uint32_t)buf + secs_done * 512), 1);
         sema_down(&hd->my_channel->disk_done);
-        secs_done += secs_op;
+        secs_done++;
     }
     lock_release(&hd->my_channel->lock);
 }

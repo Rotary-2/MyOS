@@ -14,7 +14,7 @@ MKDISK = python3 $(ROOT_DIR)scripts/mkdisk.py
 AS = nasm
 CC = gcc
 LD = ld
-LIB = -I lib/ -I lib/kernel/ -I lib/user/ -I kernel/ -I device/ -I thread/ -I userprog/
+LIB = -I lib/ -I lib/kernel/ -I lib/user/ -I kernel/ -I device/ -I thread/ -I userprog/ -I fs/
 ASFLAGS = -f elf
 CFLAGS = -m32 -Wall $(LIB) -c -MMD -MP -fno-builtin \
          -fno-stack-protector \
@@ -29,7 +29,8 @@ OBJS = $(BUILD_DIR)/main.o $(BUILD_DIR)/init.o $(BUILD_DIR)/interrupt.o \
        $(BUILD_DIR)/switch.o $(BUILD_DIR)/console.o $(BUILD_DIR)/sync.o \
        $(BUILD_DIR)/keyboard.o $(BUILD_DIR)/ioqueue.o $(BUILD_DIR)/tss.o \
        $(BUILD_DIR)/process.o $(BUILD_DIR)/syscall.o $(BUILD_DIR)/syscall_init.o \
-       $(BUILD_DIR)/stdio.o $(BUILD_DIR)/stdio-kernel.o $(BUILD_DIR)/ide.o
+       $(BUILD_DIR)/stdio.o $(BUILD_DIR)/stdio-kernel.o $(BUILD_DIR)/ide.o \
+       $(BUILD_DIR)/fs.o
 
 # 让裸 make 也构建完整镜像, 而不是只构建 Makefile 中的第一个目标。
 .DEFAULT_GOAL := all
@@ -158,6 +159,11 @@ $(BUILD_DIR)/stdio-kernel.o: lib/kernel/stdio-kernel.c lib/kernel/stdio-kernel.h
 $(BUILD_DIR)/ide.o: device/ide.c device/ide.h lib/stdint.h thread/sync.h \
         lib/kernel/list.h lib/kernel/bitmap.h lib/stdio.h lib/kernel/stdio-kernel.h \
         kernel/debug.h kernel/global.h kernel/interrupt.h | mk_dir
+	$(CC) $(CFLAGS) $< -o $@
+
+$(BUILD_DIR)/fs.o: fs/fs.c fs/fs.h fs/super_block.h fs/inode.h fs/dir.h \
+        device/ide.h kernel/memory.h lib/string.h lib/kernel/stdio-kernel.h \
+        kernel/debug.h kernel/global.h | mk_dir
 	$(CC) $(CFLAGS) $< -o $@
 
 ##############    汇编代码编译    ###############

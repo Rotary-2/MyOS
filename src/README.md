@@ -8,7 +8,8 @@
 - 中断与 8259A 初始化、PIT 8253 100Hz 定时中断、键盘驱动和环形队列
 - 内核线程、idle 线程、thread_yield、mtime_sleep 和用户进程上下文切换
 - int 0x80 系统调用（getpid、write、malloc、free）和用户态 printf / 内核 printk
-- 中断驱动 IDE 硬盘读写、IDENTIFY 硬盘信息读取和 MBR/EBR 分区表扫描
+- 中断驱动 IDE 硬盘读写（逐扇区 PIO 握手兼容 QEMU）、IDENTIFY 和 MBR/EBR 分区扫描
+- 文件系统超级块、inode、目录项结构，从盘分区格式化与默认挂载 sdb1
 
 编译运行（统一使用 QEMU）：
 
@@ -18,19 +19,26 @@ make run
 ```
 
 测试结果：
-2026-12-13 在 Ubuntu-Lab WSL + QEMU 10.2.1（32MB 内存，主从双盘）下跑通，sda/sdb 信息、sdb1/sdb5–sdb9 分区扫描以及扇区写读回校验都通过：
+2026-12-13 在 Ubuntu-Lab WSL + QEMU 10.2.1（32MB 内存，主从双盘）下完成两次连续启动验证：首次启动格式化全部 6 个分区并挂载 sdb1，重启后全部识别为已有文件系统并直接挂载：
 
 ```text
-ide_init start
-ide_init done: hd_cnt=2 ch=1
-disk sda: QEMU HARDDISK, sectors=122880 (60MB)
-disk sdb: QEMU HARDDISK, sectors=163296 (79MB)
-partitions:
-  sdb1: start=63 cnt=32193
-  sdb5: start=32319 cnt=18081
-  sdb6: start=50463 cnt=22113
-  sdb7: start=72639 cnt=26145
-  sdb8: start=98847 cnt=30177
-  sdb9: start=129087 cnt=34209
-sdb rw test: OK
+# 首次启动
+format sdb1 done: data_lba=682
+format sdb5 done: data_lba=32935
+format sdb6 done: data_lba=51080
+format sdb7 done: data_lba=73257
+format sdb8 done: data_lba=99466
+format sdb9 done: data_lba=129707
+mount sdb1 done: magic=0x19590318
+fs ready: sdb1 data_lba=682
+
+# 二次启动
+sdb1 has fs
+sdb5 has fs
+sdb6 has fs
+sdb7 has fs
+sdb8 has fs
+sdb9 has fs
+mount sdb1 done: magic=0x19590318
+fs ready: sdb1 data_lba=682
 ```
